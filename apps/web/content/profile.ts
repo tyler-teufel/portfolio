@@ -6,7 +6,7 @@ export const skills: readonly Skill[] = [
     description: "",
     places: [
       {
-        where: "LPL data team",
+        where: "LPL Data Distribution & Data Sharing team",
         what: "I work on Airflow pipelines every day, on AWS's managed service.",
       },
       {
@@ -28,7 +28,7 @@ export const skills: readonly Skill[] = [
     description: "",
     places: [
       {
-        where: "LPL data team",
+        where: "LPL Data Distribution & Data Sharing team",
         what: "Snowflake and Postgres daily. Moved our Snowflake access from passwords to key pairs.",
       },
       {
@@ -47,7 +47,7 @@ export const skills: readonly Skill[] = [
     description: "",
     places: [
       {
-        where: "LPL data team",
+        where: "LPL Data Distribution & Data Sharing team",
         what: "Glue, Lambda and Athena are part of my daily work.",
       },
       {
@@ -61,7 +61,7 @@ export const skills: readonly Skill[] = [
     ],
   },
   {
-    skill: "Release automation",
+    skill: "Deployment Pipelines",
     description: "",
     places: [
       {
@@ -132,7 +132,10 @@ export const skills: readonly Skill[] = [
     skill: "C# and .NET",
     description: "",
     places: [
-      { where: "LPL data team", what: ".NET APIs are part of my daily work." },
+      {
+        where: "LPL Data Distribution & Data Sharing team",
+        what: ".NET APIs are part of my daily work.",
+      },
       {
         where: "Saberin",
         what: "Built a .NET API that syncs Toggl time entries with Jira.",
