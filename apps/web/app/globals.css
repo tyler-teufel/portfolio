@@ -12,6 +12,7 @@
   --color-bulb: #ffc65c;
   --color-screen: #0b0d12;
   --color-bulb-off: #1d2028;
+  --color-crawl: #4c0d8f;
 }
 
 @theme inline {
@@ -19,8 +20,24 @@
   --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
 }
 
+:root {
+  /* One "pixel" of the 8-bit details: notched corners and dithered edges. */
+  --pixel: 4px;
+  /* One bulb on the scoreboard, gap included. */
+  --bulb: 2.5px;
+
+  @media (width >= 64rem) {
+    --bulb: 4px;
+  }
+}
+
 html {
   color-scheme: dark;
+  scroll-padding-top: 1rem;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -30,6 +47,87 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-orange);
+  outline: 3px solid var(--focus, var(--color-orange));
   outline-offset: 3px;
+}
+
+/* Without these, a box inside another box would pick up its colors. */
+@property --box-fill {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --box-line {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --box-edge {
+  syntax: "*";
+  inherits: false;
+}
+
+/*
+ * A box with one pixel missing from each corner. It is painted with
+ * backgrounds, not clip-path, so focus outlines are never cut off.
+ * Set the colors with box-fill-* and box-line-*.
+ */
+@utility pixel-box {
+  --line: var(--box-line, var(--box-fill));
+  --edge: var(--box-edge, 2px);
+  --cut: calc(var(--pixel) + var(--edge));
+  background:
+    linear-gradient(var(--box-fill) 0 0) var(--edge) var(--cut) /
+      calc(100% - 2 * var(--edge)) calc(100% - 2 * var(--cut)) no-repeat,
+    linear-gradient(var(--box-fill) 0 0) var(--cut) var(--edge) /
+      calc(100% - 2 * var(--cut)) calc(100% - 2 * var(--edge)) no-repeat,
+    linear-gradient(var(--line) 0 0) 0 var(--pixel) / 100%
+      calc(100% - 2 * var(--pixel)) no-repeat,
+    linear-gradient(var(--line) 0 0) var(--pixel) 0 /
+      calc(100% - 2 * var(--pixel)) 100% no-repeat;
+}
+
+@utility box-fill-* {
+  --box-fill: --value(--color-*);
+}
+
+@utility box-line-* {
+  --box-line: --value(--color-*);
+}
+
+/* Five rows of pixels that thin out, the way 8-bit games faked a gradient. */
+@utility dither-* {
+  --from: --value(--color-*);
+  --dot: var(--pixel);
+  height: calc(var(--dot) * 5);
+  background:
+    linear-gradient(90deg, var(--from) 87.5%, transparent 0)
+      calc(var(--dot) * 4) 0 / calc(var(--dot) * 8) var(--dot) repeat-x,
+    linear-gradient(90deg, var(--from) 75%, transparent 0)
+      calc(var(--dot) * 2) var(--dot) / calc(var(--dot) * 4) var(--dot) repeat-x,
+    linear-gradient(90deg, var(--from) 50%, transparent 0) var(--dot)
+      calc(var(--dot) * 2) / calc(var(--dot) * 2) var(--dot) repeat-x,
+    linear-gradient(90deg, var(--from) 25%, transparent 0)
+      calc(var(--dot) * 2) calc(var(--dot) * 3) / calc(var(--dot) * 4)
+      var(--dot) repeat-x,
+    linear-gradient(90deg, var(--from) 12.5%, transparent 0)
+      calc(var(--dot) * 5) calc(var(--dot) * 4) / calc(var(--dot) * 8)
+      var(--dot) repeat-x;
+}
+
+/* The unlit bulbs. Lit ones are drawn on the same grid, so they line up. */
+@utility bulb-grid {
+  background: radial-gradient(
+      circle,
+      var(--color-bulb-off) 42%,
+      transparent 46%
+    )
+    0 0 / var(--bulb) var(--bulb) var(--color-screen);
+}
+
+/* The column every section lines up to. */
+@utility page-width {
+  margin-inline: auto;
+  max-width: 82rem;
+  padding-inline: clamp(20px, 4.5vw, 64px);
 }
