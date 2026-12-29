@@ -14,11 +14,11 @@ export function ScoreboardFrame({ lineup, children }: ScoreboardFrameProps) {
       aria-label="Scoreboard"
       className="pixel-box grid gap-3 p-3.5 box-fill-royal-deep box-line-cream [--box-edge:3px] lg:grid-cols-[236px_minmax(0,1fr)]"
     >
-      <div className="order-last lg:order-first">
-        <h2 className="mx-1 mt-1.5 mb-2 font-display text-xl leading-none font-semibold text-orange-soft lg:mx-2.5">
+      <div className="order-last flex flex-col lg:order-first">
+        <h2 className="px-1 pt-1 pb-3 text-lg leading-none font-semibold text-orange-soft">
           Today&rsquo;s lineup
         </h2>
-        <ol className="grid grid-cols-2 lg:grid-cols-1">{lineup}</ol>
+        <ol className="grid flex-1 auto-rows-fr gap-2 min-[22.5rem]:grid-cols-2 lg:grid-cols-1">{lineup}</ol>
       </div>
       {children}
     </section>

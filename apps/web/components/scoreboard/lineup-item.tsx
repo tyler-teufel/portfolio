@@ -1,7 +1,7 @@
 type LineupItemProps = {
   number: number;
   label: string;
-  /** Lights the lamp. Only rows with a handler have one. */
+  /** Fills the row in, for the one on the board right now. */
   lit?: boolean;
 } & (
   | { href: string; onPick?: never }
@@ -10,19 +10,14 @@ type LineupItemProps = {
 
 /** One row of the lineup. Give it a link or a handler, never both. */
 export function LineupItem({ number, label, lit = false, href, onPick }: LineupItemProps) {
-  const look =
-    "flex min-h-11 w-full cursor-pointer items-center gap-1.5 px-1 text-left font-display text-[21px] leading-none font-semibold hover:bg-royal lg:gap-2.5 lg:px-2.5 lg:text-[25px]";
+  const look = `pixel-box flex size-full min-h-11 cursor-pointer items-center gap-2 px-2.5 text-left font-semibold active:translate-y-0.5 lg:gap-3 lg:px-3.5 lg:text-lg ${
+    lit ? "box-fill-chalk text-night" : "box-fill-royal-deep box-line-chalk hover:box-fill-royal"
+  }`;
 
   const row = (
     <>
-      <span className="w-4 text-mist">{number}</span>
-      <span className="flex-1">{label}</span>
-      {onPick && (
-        <span
-          aria-hidden="true"
-          className={`size-3 shrink-0 ${lit ? "bg-orange" : "bg-bulb-off"}`}
-        />
-      )}
+      <span className={`tabular-nums ${lit ? "" : "text-mist"}`}>{number}</span>
+      {label}
     </>
   );
 

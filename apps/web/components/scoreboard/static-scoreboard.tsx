@@ -1,15 +1,7 @@
 import { BulbText } from "@/components/ui/bulb-text";
+import { lineup } from "@/content/lineup";
 import { LineupItem } from "./lineup-item";
 import { ScoreboardFrame, ScreenBezel } from "./scoreboard-frame";
-
-const LINEUP = [
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Crawl", href: "#crawl" },
-  { label: "Data Getta", href: "#data-getta" },
-  { label: "Certifications", href: "#certifications" },
-  { label: "Contact", href: "#contact" },
-] as const;
 
 /**
  * Holds the scoreboard's place until the terminal exists. The lineup links to
@@ -19,7 +11,7 @@ const LINEUP = [
 export function StaticScoreboard() {
   return (
     <ScoreboardFrame
-      lineup={LINEUP.map((item, index) => (
+      lineup={lineup.map((item, index) => (
         <LineupItem key={item.href} number={index + 1} {...item} />
       ))}
     >
